@@ -443,6 +443,43 @@ class Info(API):
             return self.post("/info", {"type": "userFunding", "user": user, "startTime": startTime, "endTime": endTime})
         return self.post("/info", {"type": "userFunding", "user": user, "startTime": startTime})
 
+    def predicted_funding(self):
+        """Retrieve historical funding rates
+
+        POST /info
+
+        Returns:
+            [
+                [
+                    "AVAX",
+                    [
+                        [
+                            "BinPerp",
+                            {
+                                "fundingRate": "0.0001",
+                                "nextFundingTime": 1733961600000
+                            }
+                        ],
+                        [
+                            "HlPerp",
+                            {
+                                "fundingRate": "0.0000125",
+                                "nextFundingTime": 1733958000000
+                            }
+                        ],
+                        [
+                            "BybitPerp",
+                            {
+                                "fundingRate": "0.0001",
+                                "nextFundingTime": 1733961600000
+                            }
+                        ]
+                    ]
+                ],...
+            ]
+        """
+        return self.post("/info", {"type": "predictedFundings"})
+
     def l2_snapshot(self, name: str) -> Any:
         """Retrieve L2 snapshot for a given coin
 
